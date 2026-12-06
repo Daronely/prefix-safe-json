@@ -3,9 +3,9 @@
 Sandbase Harness provides a publicly verifiable dependency and runtime
 integration of `prefix-safe-json` outside this repository. This is not a
 customer relationship, endorsement, or confirmation of production deployment.
-An independent maintainer reported passing project integration tests for the
-historical `0.4.3` upgrade. The later `0.5.0` snapshot has not received that
-same confirmed project-level validation.
+Sandbase maintainers reported passing project integration tests for the
+historical `0.4.3` upgrade and the November `0.6.1` upgrade. Neither report is
+an independent test of the October `0.5.0` snapshot.
 
 The source snapshot below is pinned to Sandbase commit
 [`427b52a96a5309ca23268407f85c237468ab6a4e`](https://github.com/sandbaseai/sandbase-harness/tree/427b52a96a5309ca23268407f85c237468ab6a4e),
@@ -97,6 +97,24 @@ model, not a live-provider trace or production rollout. It establishes
 historical independent use of the `0.4.3` integration; it does not validate
 the later `0.5.0`/AI SDK 7 snapshot or every consumer's patch compatibility.
 
+## November 2026: independent validation of 0.6.1
+
+On 2026-11-04 Sandbase Harness merged
+[#965](https://github.com/sandbaseai/sandbase-harness/pull/965), upgrading its
+existing dependency to `prefix-safe-json@0.6.1`. A Sandbase maintainer
+[reported reviewing the published package and the actual Harness call path](https://github.com/sandbaseai/sandbase-harness/pull/965#issuecomment-6631622479)
+with AI SDK `7.0.156`. Five focused integration suites passed (19 tests),
+including a complete call that granted authority once and interrupted calls
+that granted none. This was a maintainer-reported project test, not a live
+provider run or a production rollout.
+
+Checked on 2026-12-06: the
+[main manifest](https://github.com/sandbaseai/sandbase-harness/blob/main/package.json)
+declared `0.6.1`; the
+[`v0.3.8` tagged manifest](https://github.com/sandbaseai/sandbase-harness/blob/v0.3.8/package.json)
+declared `0.4.2`. The November evidence concerns the merged main integration,
+not a Sandbase release containing `0.6.1`.
+
 ## What this proves
 
 - A separate public repository declares `prefix-safe-json@0.5.0` as a direct
@@ -104,7 +122,7 @@ the later `0.5.0`/AI SDK 7 snapshot or every consumer's patch compatibility.
 - The pinned source wires raw-stream evidence into confirmation decisions.
 - A public upgrade PR and the later dependency pin are observable history.
 - An independent maintainer reported passing application-boundary tests on
-  the historical `0.4.3` upgrade head.
+  the historical `0.4.3` upgrade head and the later `0.6.1` upgrade.
 
 ## What this does not prove
 
