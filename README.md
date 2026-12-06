@@ -19,6 +19,21 @@ only when it is complete; anything it cannot confirm is refused.
 
 ![A write_file call cut off by max_tokens is refused; the complete call is allowed](examples/demo.gif)
 
+## Try it without an API key
+
+From a checkout of this repository, run with Node 22+ and npm:
+
+```sh
+node scripts/try-npm-demo.mjs typed
+```
+
+The demo installs the published npm package in a temporary directory. It uses
+mock model responses and in-memory tool effects: a complete response runs the
+tools; a token-limited response runs none, even when its JSON parses. No API
+key, model server, or repository build is required.
+
+[Pick another SDK demo](examples/README.md) · [Try it in your own app](docs/TRY_IN_YOUR_PROJECT.md)
+
 ## Install
 
 ```sh
