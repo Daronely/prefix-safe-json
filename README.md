@@ -177,8 +177,8 @@ Comment on the issue to claim it. Browse the other
 or see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.
 
 Thanks to everyone who has contributed:
-[@Daronely](https://github.com/Daronely),
 [@daocuong11](https://github.com/daocuong11),
+[@Daronely](https://github.com/Daronely),
 [@lb1192176991-lab](https://github.com/lb1192176991-lab),
 [@maoji-y](https://github.com/maoji-y),
 [@murtapiah1980-ops](https://github.com/murtapiah1980-ops),
