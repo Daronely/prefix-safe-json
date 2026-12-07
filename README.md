@@ -170,7 +170,7 @@ Three places to start:
 
 - [Add the Python package badges](https://github.com/canblmz1/prefix-safe-json/issues/146).
 - [Build a Python cutoff demo that runs without an API key](https://github.com/canblmz1/prefix-safe-json/issues/148).
-- [Document the first set of stream diagnostics](https://github.com/canblmz1/prefix-safe-json/issues/133).
+- [Document the next set of stream diagnostics](https://github.com/canblmz1/prefix-safe-json/issues/172).
 
 Comment on the issue to claim it. Browse the other
 [good first issues](https://github.com/canblmz1/prefix-safe-json/contribute)
@@ -178,6 +178,7 @@ or see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.
 
 Thanks to everyone who has contributed:
 [@daocuong11](https://github.com/daocuong11),
+[@Daronely](https://github.com/Daronely),
 [@lb1192176991-lab](https://github.com/lb1192176991-lab),
 [@maoji-y](https://github.com/maoji-y),
 [@murtapiah1980-ops](https://github.com/murtapiah1980-ops),
