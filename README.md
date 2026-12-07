@@ -32,6 +32,10 @@ mock model responses and in-memory tool effects: a complete response runs the
 tools; a token-limited response runs none, even when its JSON parses. No API
 key, model server, or repository build is required.
 
+[Share your result](https://github.com/canblmz1/prefix-safe-json/discussions/166)
+with your SDK and version, how the stream ended, and whether the tool ran.
+Want to help? [Pick a first contribution](#contributing).
+
 [Pick another SDK demo](examples/README.md) · [Try it in your own app](docs/TRY_IN_YOUR_PROJECT.md)
 
 ## Install
@@ -162,13 +166,19 @@ This failure has been reproduced in several agent runtimes; see
 
 ## Contributing
 
-Issues labeled
-[good first issue](https://github.com/canblmz1/prefix-safe-json/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-name the files to change and the command that must pass. Tests, fixtures,
-docs and fixes need no prior discussion; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Three places to start:
+
+- [Add the Python package badges](https://github.com/canblmz1/prefix-safe-json/issues/146).
+- [Build a Python cutoff demo that runs without an API key](https://github.com/canblmz1/prefix-safe-json/issues/148).
+- [Document the first set of stream diagnostics](https://github.com/canblmz1/prefix-safe-json/issues/133).
+
+Comment on the issue to claim it. Browse the other
+[good first issues](https://github.com/canblmz1/prefix-safe-json/contribute)
+or see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.
 
 Thanks to everyone who has contributed:
 [@daocuong11](https://github.com/daocuong11),
+[@lb1192176991-lab](https://github.com/lb1192176991-lab),
 [@maoji-y](https://github.com/maoji-y),
 [@murtapiah1980-ops](https://github.com/murtapiah1980-ops),
 [@ningsiyuan1024](https://github.com/ningsiyuan1024) and
