@@ -7,6 +7,7 @@ One-line map of every Markdown file directly in `docs/`.
 - [GUIDE.md](GUIDE.md) — full reference: every integration path, decisions, validation, compatibility and release verification
 - [TRY_IN_YOUR_PROJECT.md](TRY_IN_YOUR_PROJECT.md) — a safe first integration on a development branch
 - [EXECUTION_GATE.md](EXECUTION_GATE.md) — fail-closed decision layer for streamed tool calls
+- [DIAGNOSTICS.md](DIAGNOSTICS.md) — stream diagnostic codes: triggers and effect on the execution decision
 - [COMPATIBILITY.md](COMPATIBILITY.md) — versions and surfaces evidenced by the repository
 - [REPLAY.md](REPLAY.md) — replaying skipped tool-call events locally
 - [RUNTIME_DEPENDENCIES.md](RUNTIME_DEPENDENCIES.md) — evidence snapshot of production dependencies
