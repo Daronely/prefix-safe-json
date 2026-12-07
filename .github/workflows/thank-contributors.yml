@@ -1,32 +1,41 @@
 name: Thank merged contributors
 
-# Comments on a merged pull request from an outside contributor.
-# pull_request_target runs with this repository's token even for fork PRs,
-# so this workflow never checks out or runs the pull request's code: it only
-# posts a fixed comment with the GitHub CLI.
+# Comments on a pull request from an outside contributor once it is merged.
+# It runs on the push to main that the merge creates, so it uses only this
+# repository's own code and never checks out or runs a pull request's code.
+# (pull_request_target runs fail to start for this repository.)
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
 
 permissions: {}
 
 jobs:
   thank:
-    if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.user.login != github.repository_owner &&
-      github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
     steps:
-      - name: Post thank-you comment
+      - name: Thank the author of the merged pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
+          SHA: ${{ github.sha }}
         run: |
-          body="Thanks for contributing, @${AUTHOR}! This is merged and will be in the next release. You'll be added to the contributors list in the README.
+          set -euo pipefail
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq '[.[] | select(.merged_at != null)][0] // empty | "\(.number) \(.user.login) \(.user.type)"')
+          if [ -z "$pr" ]; then echo "No merged pull request for $SHA"; exit 0; fi
+          read -r number author type <<< "$pr"
+          if [ "$author" = "$GITHUB_REPOSITORY_OWNER" ] || [ "$type" = "Bot" ]; then
+            echo "#$number is by $author; nothing to do"; exit 0
+          fi
+          marker="<!-- thank-contributors -->"
+          if gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" --paginate --jq '.[].body' | grep -qF "$marker"; then
+            echo "#$number already thanked"; exit 0
+          fi
+          body="Thanks for contributing, @${author}! This is merged and will be in the next release. You'll be added to the contributors list in the README.
 
-          If prefix-safe-json is useful to you, a ⭐ on the repository helps other people with the same problem find it. More starter issues are [here](https://github.com/${GITHUB_REPOSITORY}/contribute)."
-          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
+          If prefix-safe-json is useful to you, a ⭐ on the repository helps other people with the same problem find it. More starter issues are [here](https://github.com/${GITHUB_REPOSITORY}/contribute).
+
+          ${marker}"
+          gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
