@@ -1,0 +1,32 @@
+name: Thank merged contributors
+
+# Comments on a merged pull request from an outside contributor.
+# pull_request_target runs with this repository's token even for fork PRs,
+# so this workflow never checks out or runs the pull request's code: it only
+# posts a fixed comment with the GitHub CLI.
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  thank:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.login != github.repository_owner &&
+      github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post thank-you comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          body="Thanks for contributing, @${AUTHOR}! This is merged and will be in the next release. You'll be added to the contributors list in the README.
+
+          If prefix-safe-json is useful to you, a ⭐ on the repository helps other people with the same problem find it. More starter issues are [here](https://github.com/${GITHUB_REPOSITORY}/contribute)."
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
