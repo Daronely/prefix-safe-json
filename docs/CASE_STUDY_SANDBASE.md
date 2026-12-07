@@ -109,7 +109,7 @@ that granted none. This was a maintainer-reported project test, not a live
 provider run or a production rollout.
 
 Checked on 2026-12-06: the
-[main manifest](https://github.com/sandbaseai/sandbase-harness/blob/main/package.json)
+[manifest at the merge commit](https://github.com/sandbaseai/sandbase-harness/blob/43f7530847ff98359676a5c843b5cc4ac6d18aa9/package.json)
 declared `0.6.1`; the
 [`v0.3.8` tagged manifest](https://github.com/sandbaseai/sandbase-harness/blob/v0.3.8/package.json)
 declared `0.4.2`. The November evidence concerns the merged main integration,
