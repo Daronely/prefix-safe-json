@@ -38,6 +38,10 @@ Want to help? [Pick a first contribution](#contributing).
 
 [Pick another SDK demo](examples/README.md) · [Try it in your own app](docs/TRY_IN_YOUR_PROJECT.md)
 
+If it catches a cut-off tool call in your agent, a ⭐ on
+[GitHub](https://github.com/canblmz1/prefix-safe-json) helps others with the same
+problem find it.
+
 ## Install
 
 ```sh
