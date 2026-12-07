@@ -22,8 +22,24 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
-            --jq '[.[] | select(.merged_at != null)][0] // empty | "\(.number) \(.user.login) \(.user.type)"')
+          # GitHub links a merge commit to its pull request a few seconds after
+          # the push, so retry, then fall back to the PR number in the commit
+          # message ("Merge pull request #N ..." or a squash title ending "(#N)").
+          pr=""
+          for attempt in 1 2 3 4 5 6; do
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+              --jq '[.[] | select(.merged_at != null)][0] // empty | "\(.number) \(.user.login) \(.user.type)"')
+            if [ -n "$pr" ]; then break; fi
+            sleep 10
+          done
+          if [ -z "$pr" ]; then
+            title=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq '.commit.message | split("\n")[0]')
+            n=$(printf '%s\n' "$title" | sed -nE 's/^Merge pull request #([0-9]+) .*/\1/p; s/.*\(#([0-9]+)\)$/\1/p' | head -n 1)
+            if [ -n "$n" ]; then
+              pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" \
+                --jq 'select(.merged_at != null and .merge_commit_sha == $ENV.SHA) | "\(.number) \(.user.login) \(.user.type)"')
+            fi
+          fi
           if [ -z "$pr" ]; then echo "No merged pull request for $SHA"; exit 0; fi
           read -r number author type <<< "$pr"
           if [ "$author" = "$GITHUB_REPOSITORY_OWNER" ] || [ "$type" = "Bot" ]; then
